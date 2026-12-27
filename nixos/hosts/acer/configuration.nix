@@ -15,49 +15,18 @@
     imports =
         [ # Include the results of the hardware scan and modules.
             ./hardware-configuration.nix
+	    ../../modules/system.nix
 	    inputs.spicetify-nix.nixosModules.default
         ];
 	
 	nixpkgs.config.allowUnfree = true;
 
-	environment.persistence."/nix/persist" = {
-		enable = true;
-		hideMounts = true;
-
-		files = [
-			"/etc/machine-id" #check if needed
-			"/var/lib/swapfile"
-		];
-
-		directories = [
-			"/etc/nixos"
-			"/var/log"
-			"/var/lib/bluetooth"
-			"/var/lib/nixos"
-			"/var/lib/systemd/coredump"
-			"/var/lib/systemd/timers"
-			"/etc/NetworkManager/system-connections"
-
-			"/var/lib/flatpak"
-		];
-	};
-
-	swapDevices = [{
-		device = "/var/lib/swapfile";
-		size = 32*1024;
-	}];
+	
+	
 
 	systemd.tmpfiles.settings."dotlinks"."/home/NoxAevi/.config/hypr"."L".argument = "/home/NoxAevi/.dotfiles/dotfiles/hypr";
 
-	boot.loader = {
-		grub = {
-			enable = true;
-			device = "nodev";
-			efiSupport = true;
-		};
-		efi.canTouchEfiVariables = true;
-	};
-
+	
 	services.logind.settings.Login = {
 		HandlePowerKey = "hibernate";
 		HandlePowerKeyLongPress = "poweroff";
@@ -94,10 +63,6 @@
 	};
 
 
-	hardware.graphics = {
-		enable = true;
-		enable32Bit = true;
-	};
 	hardware.amdgpu = {
 		overdrive.enable = true;
 		opencl.enable = true;
@@ -113,7 +78,6 @@
 		alsa.enable = true;
 		alsa.support32Bit = true;
 		pulse.enable = true;
-		jack.enable = true;
 	};
 
 	programs.zsh = {
