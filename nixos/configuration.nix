@@ -38,6 +38,8 @@
 			"/var/lib/systemd/coredump"
 			"/var/lib/systemd/timers"
 			"/etc/NetworkManager/system-connections"
+
+			"/var/lib/flatpak"
 		];
 	};
 
@@ -103,6 +105,8 @@
 		initrd.enable = true;
 	};
 	services.lact.enable = true;
+
+	services.udisks2.enable = true;
 	
 	security.rtkit.enable = true;
 	services.pipewire = {
@@ -148,7 +152,11 @@
 			".local/share/osu"
 			".local/share/Steam"
 			".local/share/zoxide"
+			".local/share/PrismLauncher"
 			".steam"
+
+			".var/app"
+			".local/share/flatpak"
 		];
 		files = [];
 	};
@@ -158,7 +166,7 @@
 		config.init.defaultBranch = "main";
 	};
 
-  #services.flatpak.enable = true;
+  services.flatpak.enable = true;
   programs.hyprland.enable = true;
   programs.ssh.startAgent = true;
   nix.settings.experimental-features = ["nix-command" "flakes"];
@@ -187,6 +195,8 @@
      sdrpp
      osu-lazer-bin
      zoxide
+     prismlauncher
+     udiskie
    ] ++ [ inputs.zen-browser.packages."${system}".default ];
 
    services.tlp.enable = true;
