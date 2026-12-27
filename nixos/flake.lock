@@ -56,6 +56,22 @@
         "type": "github"
       }
     },
+    "nixpkgs-stable": {
+      "locked": {
+        "lastModified": 1798158417,
+        "narHash": "sha256-bam+yIbyNpvL6+yS/dafvSFCTXcjtt8KUwcC4wGIJeM=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "7149093d3898fcf6ccc3231c291c30b3a51e6959",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "nixpkgs-26.11",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "nixpkgs_2": {
       "locked": {
         "lastModified": 1798271609,
@@ -73,6 +89,7 @@
       "inputs": {
         "impermanence": "impermanence",
         "nixpkgs": "nixpkgs",
+        "nixpkgs-stable": "nixpkgs-stable",
         "spicetify-nix": "spicetify-nix",
         "zen-browser": "zen-browser"
       }

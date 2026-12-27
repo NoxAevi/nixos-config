@@ -3,6 +3,7 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
+    nixpkgs-stable.url = "github:nixos/nixpkgs?ref=nixpkgs-26.11";
     impermanence = {
 	url = "github:nix-community/impermanence";
 	inputs.nixpkgs.follows = "";
@@ -15,14 +16,22 @@
     spicetify-nix.url = "github:Gerg-L/spicetify-nix";
   };
 
-  outputs = { self, nixpkgs, impermanence, ... }@inputs: {
+  outputs = { self, nixpkgs, nixpkgs-stable, impermanence, ... }@inputs: {
 
-    nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
-        specialArgs = {inherit inputs;};
+    nixosConfigurations.acer = nixpkgs.lib.nixosSystem {
+        specialArgs = let 
+			system = "x86_64-linux";
+	in { 
+		inherit inputs;
+
+		pkgs-stable = import nixpkgs-stable {
+			inherit system;
+		};
+	};
 
         system = "x86_64-linux";
         modules = [
-            ./configuration.nix
+            ./hosts/acer/configuration.nix
             impermanence.nixosModules.impermanence
         ];
     };

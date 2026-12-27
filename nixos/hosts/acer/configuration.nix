@@ -5,7 +5,7 @@
 # TODO: Have some simpler way to do symlinks (so much writing aa)
 # Separate pkgs into a nix module
 
-{ inputs, config, lib, pkgs, ... }:
+{ inputs, config, lib, pkgs, pkgs-stable, ... }:
 
 #let
 	#dotlink = d: s: {systemd.tmpfiles.settings.dotlinks.${s}.L.argument = d;};
@@ -17,9 +17,8 @@
             ./hardware-configuration.nix
 	    inputs.spicetify-nix.nixosModules.default
         ];
-
+	
 	nixpkgs.config.allowUnfree = true;
-
 
 	environment.persistence."/nix/persist" = {
 		enable = true;
@@ -119,6 +118,9 @@
 
 	programs.zsh = {
 		enable = true;
+		shellAliases = {
+			nrs = "sudo nixos-rebuild switch --flake /home/NoxAevi/.dotfiles/nixos#acer";
+		};
 	};
 	systemd.tmpfiles.settings."dotlinks"."/home/NoxAevi/.zshrc"."L".argument = "/home/NoxAevi/.dotfiles/dotfiles/zsh/zshrc";
 	users.users.NoxAevi = {
@@ -183,7 +185,6 @@
      starship
      vesktop
      obsidian
-     anki
      easyeffects
      fastfetch
      waybar
@@ -197,7 +198,7 @@
      zoxide
      prismlauncher
      udiskie
-   ] ++ [ inputs.zen-browser.packages."${system}".default ];
+   ] ++ [ inputs.zen-browser.packages."${system}".default ] ++ [ pkgs-stable.anki ];
 
    services.tlp.enable = true;
 
