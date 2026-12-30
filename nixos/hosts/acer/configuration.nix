@@ -102,6 +102,8 @@
 			{ directory = ".dotfiles"; mode = "0700"; }
 			{ directory = ".config/zen"; mode = "0700"; }
 			{ directory = ".cache/zen"; mode = "0700"; } #check the zen dir if needed for persist
+			{ directory = ".config/chromium"; mode = "0700"; }
+			{ directory = ".cache/chromium";  mode = "0700"; }
 			{ directory = ".config/vesktop"; mode = "0700"; }
 			{ directory = ".local/share/Anki2"; mode = "0700"; }
 			{ directory = ".config/obsidian"; mode = "0700"; }
@@ -113,6 +115,7 @@
 			"Books"
 			"Desktop"
 			"Games"
+			"Music"
 			".config/spotify"
 			".cache/awww"
 			".local/share/osu"
@@ -162,6 +165,11 @@
      zoxide
      prismlauncher
      udiskie
+     imv
+     mpv
+     yazi
+     fzf
+     chromium
    ] ++ [ inputs.zen-browser.packages."${system}".default ] ++ [ pkgs-stable.anki ];
 
    services.tlp.enable = true;
@@ -188,6 +196,7 @@
 
    systemd.tmpfiles.settings."dotlinks"."/home/NoxAevi/wallpapers"."L".argument = "/home/NoxAevi/.dotfiles/dotfiles/wallpapers";
    systemd.tmpfiles.settings."dotlinks"."/home/NoxAevi/.gitconfig"."L".argument = "/home/NoxAevi/.dotfiles/dotfiles/.gitconfig";
+   systemd.tmpfiles.settings."dotlinks"."/home/NoxAevi/.config/yazi"."L".argument = "/home/NoxAevi/.dotfiles/dotfiles/yazi";
 
    #dotlink "/home/NoxAevi/.config/starship.toml" "/home/NoxAevi/.dotfiles/dotfiles/starship/starship.toml";
    systemd.tmpfiles.settings."dotlinks"."/home/NoxAevi/.config/starship.toml"."L".argument = "/home/NoxAevi/.dotfiles/dotfiles/starship/starship.toml";
@@ -199,7 +208,6 @@
     nerd-fonts.noto
   ];  
 
-  programs.yazi.enable = true;
   #programs.waybar.enable = true;
   programs.steam.enable = true;
   

@@ -1,0 +1,17 @@
+[mgr]
+show_hidden = true
+
+[opener]
+img = [
+	{ run = "imv %s", block = true, orphan = true, for = "unix" }
+]
+media = [
+	{ run = "mpv %s", block = true, orphan = true, for = "unix" }
+]
+
+[open]
+rules = [
+	{ mime = "image/*", use = "img" },
+	{ mime = "video/*", use = "media" },
+	{ mime = "audio/*", use = "media" },
+]
